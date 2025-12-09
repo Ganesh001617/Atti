@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atti Messaging App – Full Spec & Kotlin Blueprint</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #FF6FD8, #38A3A5);
+      color: #111827;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      background: #f9fafb;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      min-height: 100vh;
+    }
+    h1, h2, h3 {
+      color: #111827;
+      margin-top: 1.5em;
+      margin-bottom: 0.5em;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 0;
+    }
+    code, pre {
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    .block {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 18px 8px;
+      margin: 16px 0;
+      border: 1px solid #e5e7eb;
+    }
+    .tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #FF9A9E, #FAD0C4);
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    li {
+      margin: 4px 0;
+    }
+    .sub-title {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+    .mono {
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      background: #111827;
+      color: #e5e7eb;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Atti Messaging App – Full Prompt + Kotlin Blueprint</h1>
+    <p class="sub-title">
+      This single HTML file combines your original “Atti” app prompt with a concrete Kotlin + Firebase implementation blueprint.
+      You can view, share, or drop this into documentation or an internal tool.
+    </p>
+
+    <div class="block">
+      <div class="tag">Original app-creation prompt</div>
+      <h2>Atti app specification (copy‑paste for generators)</h2>
+      <div class="mono">
+Create a full Android mobile application named “Atti”.
+It should be a colorful, modern messaging app with the following features:
+
+1. User Account Creation
+
+User signs up using only Name and Date of Birth
+
+After signup, the system should automatically generate a unique 6-digit user code
+
+This code works as the user’s ID
+
+
+2. Friend Search & Follow System
+
+A search box where users can enter another person’s 6-digit code
+
+If the code exists, that user’s profile should appear
+
+Users can follow each other to become friends
+
+
+3. Chat System
+
+Real-time 1-to-1 chat
+
+Colorful interface with gradient backgrounds
+
+Support for:
+
+Emojis
+
+Stickers
+
+Sending text
+
+Typing indicator
+
+Seen status
+
+
+
+4. UI/UX Requirements
+
+Interface must be colorful, bright, and mixed color gradients
+
+Smooth animations
+
+Modern rounded buttons and cards
+
+
+5. Additional Requirements
+
+Store data using Firebase (Authentication, Firestore, Realtime DB or your choice)
+
+Auto-store user profile with name, DOB, 6-digit code
+
+Chats should sync instantly
+
+
+6. Deliverables
+
+Full Android app code (Kotlin or Flutter preferred)
+
+Login page
+
+Home page
+
+Search user page
+
+Friend profile page
+
+Chat page
+
+Firebase database structure
+
+Instructions to build APK
+
+Build the full functional app with all these features.
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="tag">Architecture overview</div>
+      <h2>Tech stack and backend structure</h2>
+
+      <h3>Stack</h3>
+      <ul>
+        <li><strong>Language:</strong> Kotlin</li>
+        <li><strong>UI:</strong> Android XML layouts (works in any recent Android Studio)</li>
+        <li><strong>Architecture:</strong> Simple MVVM-style separation (activities + Firebase calls)</li>
+        <li><strong>Backend:</strong> Firebase
+          <ul>
+            <li>Firebase Authentication (anonymous login for UID)</li>
+            <li>Cloud Firestore for user profiles, friends, and chats</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>Firestore collections</h3>
+      <ul>
+        <li><strong><code>users</code></strong> (document ID = Firebase UID)
+          <ul>
+            <li><code>name: String</code></li>
+            <li><code>dob: String</code> or <code>Timestamp</code></li>
+            <li><code>code6: String</code> (unique 6‑digit code)</li>
+            <li><code>createdAt: Long/Timestamp</code></li>
+          </ul>
+        </li>
+        <li><strong><code>friends</code></strong> (or <code>follows</code>)
+          <ul>
+            <li><code>userId: String</code></li>
+            <li><code>friendId: String</code></li>
+            <li><code>createdAt: Long/Timestamp</code></li>
+          </ul>
+        </li>
+        <li><strong><code>chats</code></strong>
+          <ul>
+            <li>Document ID <code>chatId</code> = sorted <code>userAId_userBId</code></li>
+            <li>Subcollection <code>messages</code>:
+              <ul>
+                <li><code>senderId: String</code></li>
+                <li><code>receiverId: String</code></li>
+                <li><code>text: String</code></li>
+                <li><code>type: String</code> (e.g., <code>"text"</code>, <code>"sticker"</code>)</li>
+                <li><code>timestamp: Long/Timestamp</code></li>
+                <li><code>seen: Boolean</code></li>
+                <li><code>seenAt: Long/Timestamp?</code></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="tag">Android structure</div>
+      <h2>Screens and user flows</h2>
+
+      <h3>Core activities</h3>
+      <ul>
+        <li><strong>SignupActivity</strong> – Name + DOB, generates 6‑digit code, saves profile.</li>
+        <li><strong>HomeActivity</strong> – Shows:
+          <ul>
+            <li>Your 6‑digit code.</li>
+            <li>Friends / recent chats list.</li>
+            <li>Button to search users.</li>
+          </ul>
+        </li>
+        <li><strong>SearchUserActivity</strong> – Search by 6‑digit code, show profile, “Follow / Add Friend”.</li>
+        <li><strong>FriendProfileActivity</strong> – Show friend info, “Message” button to open chat.</li>
+        <li><strong>ChatActivity</strong> – 1‑to‑1 chat, gradients, emojis, stickers, typing indicator, seen status.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="tag">Data models</div>
+      <h2>Kotlin data classes</h2>
+      <pre><code class="language-kotlin">data class User(
+    val uid: String = "",
+    val name: String = "",
+    val dob: String = "",
+    val code6: String = "",
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+data class Friend(
+    val userId: String = "",
+    val friendId: String = "",
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+data class Message(
+    val senderId: String = "",
+    val receiverId: String = "",
+    val text: String = "",
+    val type: String = "text",
+    val timestamp: Long = System.currentTimeMillis(),
+    val seen: Boolean = false,
+    val seenAt: Long? = null
+)
+      </code></pre>
+
+      <h3>Generate a unique 6‑digit code</h3>
+      <pre><code class="language-kotlin">suspend fun generateUniqueCode6(db: FirebaseFirestore): String {
+    while (true) {
+        val code = (100000..999999).random().toString()
+        val snapshot = db.collection("users")
+            .whereEqualTo("code6", code)
+            .limit(1)
+            .get()
+            .await()
+
+        if (snapshot.isEmpty) return code
+    }
+}
+      </code></pre>
+    </div>
+
+    <div class="block">
+      <div class="tag">UI & signup flow</div>
+      <h2>Signup screen and gradients</h2>
+
+      <h3>Signup layout (activity_signup.xml)</h3>
+      <pre><code class="language-xml">&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center"
+    android:background="@drawable/bg_gradient_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;TextView
+        android:text="Welcome to Atti"
+        android:textSize="28sp"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" /&gt;
+
+    &lt;EditText
+        android:id="@+id/etName"
+        android:hint="Your Name"
+        android:background="@drawable/bg_rounded_card"
+        android:padding="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" /&gt;
+
+    &lt;EditText
+        android:id="@+id/etDob"
+        android:hint="Date of Birth (DD/MM/YYYY)"
+        android:background="@drawable/bg_rounded_card"
+        android:padding="12dp"
+        android:layout_marginTop="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnSignup"
+        android:text="Create Account"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_button_primary"
+        android:textColor="@android:color/white"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" /&gt;
+
+&lt;/LinearLayout&gt;
+      </code></pre>
+
+      <h3>Gradient and rounded drawables</h3>
+      <p class="sub-title">res/drawable/bg_gradient_main.xml</p>
+      <pre><code class="language-xml">&lt;gradient xmlns:android="http://schemas.android.com/apk/res/android"
+    android:startColor="#FF6FD8"
+    android:endColor="#38A3A5"
+    android:angle="45" /&gt;
+      </code></pre>
+
+      <p class="sub-title">res/drawable/bg_rounded_card.xml</p>
+      <pre><code class="language-xml">&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;solid android:color="#FFFFFF" /&gt;
+    &lt;corners android:radius="24dp" /&gt;
+    &lt;padding
+        android:left="8dp"
+        android:top="8dp"
+        android:right="8dp"
+        android:bottom="8dp" /&gt;
+&lt;/shape&gt;
+      </code></pre>
+
+      <p class="sub-title">res/drawable/bg_button_primary.xml</p>
+      <pre><code class="language-xml">&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;gradient
+        android:startColor="#FF9A9E"
+        android:endColor="#FAD0C4"
+        android:angle="90" /&gt;
+    &lt;corners android:radius="24dp" /&gt;
+&lt;/shape&gt;
+      </code></pre>
+
+      <h3>SignupActivity.kt</h3>
+      <pre><code class="language-kotlin">class SignupActivity : AppCompatActivity() {
+
+    private val auth = FirebaseAuth.getInstance()
+    private val db = FirebaseFirestore.getInstance()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_signup)
+
+        val etName: EditText = findViewById(R.id.etName)
+        val etDob: EditText = findViewById(R.id.etDob)
+        val btnSignup: Button = findViewById(R.id.btnSignup)
+
+        btnSignup.setOnClickListener {
+            val name = etName.text.toString().trim()
+            val dob = etDob.text.toString().trim()
+
+            if (name.isEmpty() || dob.isEmpty()) {
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            createUser(name, dob)
+        }
+    }
+
+    private fun createUser(name: String, dob: String) {
+        // Anonymous sign-in just to get a UID
+        auth.signInAnonymously()
+            .addOnSuccessListener { result ->
+                val uid = result.user?.uid ?: return@addOnSuccessListener
+
+                lifecycleScope.launch {
+                    val code6 = generateUniqueCode6(db)
+                    val user = User(uid = uid, name = name, dob = dob, code6 = code6)
+
+                    db.collection("users").document(uid)
+                        .set(user)
+                        .addOnSuccessListener {
+                            val intent = Intent(this@SignupActivity, HomeActivity::class.java)
+                            startActivity(intent)
+                            finish()
+                        }
+                        .addOnFailureListener {
+                            Toast.makeText(this@SignupActivity, "Failed to save user", Toast.LENGTH_SHORT).show()
+                        }
+                }
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Auth failed: ${it.message}", Toast.LENGTH_SHORT).show()
+            }
+    }
+}
+      </code></pre>
+    </div>
+
+    <div class="block">
+      <div class="tag">Home, search, and chat</div>
+      <h2>Home, search by code, and real‑time chat</h2>
+
+      <h3>HomeActivity essentials</h3>
+      <pre><code class="language-kotlin">val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+
+db.collection("users").document(currentUid).get()
+    .addOnSuccessListener { snapshot ->
+        val user = snapshot.toObject(User::class.java)
+        tvCode.text = "Your Code: ${user?.code6}"
+    }
+      </code></pre>
+
+      <h3>SearchUserActivity.kt</h3>
+      <pre><code class="language-kotlin">class SearchUserActivity : AppCompatActivity() {
+
+    private val db = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_search_user)
+
+        val etCode: EditText = findViewById(R.id.etCode)
+        val btnSearch: Button = findViewById(R.id.btnSearch)
+        val tvResult: TextView = findViewById(R.id.tvResult)
+        val btnFollow: Button = findViewById(R.id.btnFollow)
+
+        var foundUser: User? = null
+
+        btnSearch.setOnClickListener {
+            val code = etCode.text.toString().trim()
+            if (code.length != 6) {
+                Toast.makeText(this, "Enter 6-digit code", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            db.collection("users")
+                .whereEqualTo("code6", code)
+                .limit(1)
+                .get()
+                .addOnSuccessListener { query ->
+                    if (query.isEmpty) {
+                        tvResult.text = "No user found."
+                        foundUser = null
+                        btnFollow.visibility = View.GONE
+                    } else {
+                        foundUser = query.documents[0].toObject(User::class.java)
+                        tvResult.text = "Found: ${foundUser?.name}"
+                        btnFollow.visibility = View.VISIBLE
+                    }
+                }
+        }
+
+        btnFollow.setOnClickListener {
+            val currentUid = auth.currentUser?.uid ?: return@setOnClickListener
+            val friend = foundUser ?: return@setOnClickListener
+
+            val friendDoc = Friend(userId = currentUid, friendId = friend.uid)
+
+            db.collection("friends").add(friendDoc)
+                .addOnSuccessListener {
+                    Toast.makeText(this, "You are now friends!", Toast.LENGTH_SHORT).show()
+                }
+        }
+    }
+}
+      </code></pre>
+
+      <h3>Chat ID, listeners, and send/seen</h3>
+      <pre><code class="language-kotlin">fun getChatId(userA: String, userB: String): String {
+    return if (userA &lt; userB) "${userA}_${userB}" else "${userB}_${userA}"
+}
+
+fun listenToMessages(chatId: String, onMessages: (List&lt;Message&gt;) -&gt; Unit) {
+    val db = FirebaseFirestore.getInstance()
+    db.collection("chats").document(chatId)
+        .collection("messages")
+        .orderBy("timestamp", Query.Direction.ASCENDING)
+        .addSnapshotListener { snapshot, e ->
+            if (e != null || snapshot == null) return@addSnapshotListener
+
+            val msgs = snapshot.toObjects(Message::class.java)
+            onMessages(msgs)
+        }
+}
+
+fun sendMessage(chatId: String, text: String, receiverId: String) {
+    val db = FirebaseFirestore.getInstance()
+    val senderId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+
+    val msg = Message(
+        senderId = senderId,
+        receiverId = receiverId,
+        text = text,
+        type = "text"
+    )
+
+    db.collection("chats").document(chatId)
+        .collection("messages")
+        .add(msg)
+}
+
+fun markMessagesSeen(chatId: String, currentUid: String) {
+    val db = FirebaseFirestore.getInstance()
+    db.collection("chats").document(chatId)
+        .collection("messages")
+        .whereEqualTo("receiverId", currentUid)
+        .whereEqualTo("seen", false)
+        .get()
+        .addOnSuccessListener { snapshot ->
+            snapshot.documents.forEach { doc ->
+                doc.reference.update(
+                    mapOf(
+                        "seen" to true,
+                        "seenAt" to System.currentTimeMillis()
+                    )
+                )
+            }
+        }
+}
+      </code></pre>
+
+      <h3>Stickers & emojis</h3>
+      <ul>
+        <li><strong>Emojis:</strong> handled by the OS keyboard automatically.</li>
+        <li><strong>Stickers:</strong>
+          <ul>
+            <li>Add a horizontal RecyclerView of sticker icons.</li>
+            <li>On click, send a message with <code>type = "sticker"</code> and <code>text = "sticker_id_X"</code>.</li>
+            <li>In the chat adapter, if <code>type == "sticker"</code>, show the corresponding drawable instead of plain text.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="tag">Build & deploy</div>
+      <h2>Firebase setup and APK build</h2>
+
+      <h3>Firebase configuration</h3>
+      <ol>
+        <li><strong>Create a Firebase project</strong> in the Firebase console.</li>
+        <li><strong>Add an Android app</strong> with your package name and download <code>google-services.json</code>.</li>
+        <li><strong>Place</strong> <code>google-services.json</code> in <code>app/</code> of your Android project.</li>
+        <li><strong>Project-level build.gradle:</strong> add Google services classpath.</li>
+        <li><strong>App-level build.gradle:</strong>
+          <ul>
+            <li>Apply plugin: <code>com.google.gms.google-services</code>.</li>
+            <li>Add dependencies:
+              <ul>
+                <li><code>implementation "com.google.firebase:firebase-auth:..."</code></li>
+                <li><code>implementation "com.google.firebase:firebase-firestore:..."</code></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Enable Anonymous Authentication</strong> in Firebase Authentication.</li>
+        <li><strong>Create Firestore</strong> (start in production or test mode; relax rules only for development).</li>
+      </ol>
+
+      <h3>Build APK in Android Studio</h3>
+      <ol>
+        <li>Open the project in Android Studio.</li>
+        <li>From the top menu: <strong>Build → Build Bundle(s) / APK(s) → Build APK(s)</strong>.</li>
+        <li>After the build finishes, click “Locate” to find the APK in
+          <code>app/build/outputs/apk/</code>.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>
